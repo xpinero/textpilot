@@ -1,0 +1,36 @@
+<%= form_with model: @template, class: "space-y-4" do |f| %>
+  <% if @template.errors.any? %>
+    <div class="rounded-lg border border-rose-800 bg-rose-950/40 px-3 py-2 text-sm text-rose-100">
+      <%= @template.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, class: "block text-sm font-medium text-slate-300" %>
+    <%= f.text_field :name, class: "mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" %>
+  </div>
+
+  <div>
+    <%= f.label :body, class: "block text-sm font-medium text-slate-300" %>
+    <%= f.text_area :body, rows: 5, class: "mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" %>
+    <p class="mt-1 text-xs text-slate-500">Placeholders: <code>{{name}}</code>, <code>{{phone}}</code></p>
+  </div>
+
+  <div>
+    <%= label_tag "response_template_keywords_csv", "Keywords (comma-separated)", class: "block text-sm font-medium text-slate-300" %>
+    <%= text_field_tag "response_template[keywords_csv]", @template.trigger_keywords.join(", "), class: "mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white" %>
+  </div>
+
+  <div class="flex flex-wrap gap-6">
+    <label class="flex items-center gap-2 text-sm text-slate-200">
+      <%= f.check_box :active %>
+      Active
+    </label>
+    <label class="flex items-center gap-2 text-sm text-slate-200">
+      <%= f.check_box :ai_enhanced %>
+      AI enhanced send
+    </label>
+  </div>
+
+  <%= f.submit class: "rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500" %>
+<% end %>

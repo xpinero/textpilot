@@ -1,0 +1,35 @@
+<%= tag.div id: dom_id(message), class: "mb-3 flex #{message.inbound? ? 'justify-start' : 'justify-end'}" do %>
+  <div class="max-w-[85%] rounded-2xl border px-3 py-2 text-sm shadow-sm <%= message_bubble_classes(message) %>">
+    <div class="mb-1 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-wide text-slate-400">
+      <% if message.inbound? %>
+        <span>Contact</span>
+      <% elsif message.sender_type == "ai" %>
+        <span class="text-violet-300">AI</span>
+      <% elsif message.sender_type == "template" %>
+        <span class="text-teal-300">Template</span>
+      <% else %>
+        <span class="text-sky-300">Team</span>
+      <% end %>
+      <% if message.ai_confidence.present? %>
+        <span class="normal-case text-slate-500">· <%= number_to_percentage(message.ai_confidence.to_f * 100, precision: 0) %> conf.</span>
+      <% end %>
+    </div>
+    <div class="whitespace-pre-wrap leading-snug"><%= message.body %></div>
+    <div class="mt-1 text-right text-[11px] text-slate-500">
+      <%= message.created_at.strftime("%b %-d, %l:%M %p") %>
+      <% if message.status.present? %>
+        · <span class="capitalize"><%= message.status.tr("_", " ") %></span>
+      <% end %>
+    </div>
+
+    <% if message.status == "queued_for_review" && message.conversation %>
+      <div class="mt-2 flex flex-wrap gap-2 border-t border-amber-500/30 pt-2">
+        <%= button_to "Approve & send", approve_conversation_message_path(message.conversation, message), method: :patch, class: "rounded-md bg-amber-500 px-3 py-1 text-xs font-semibold text-slate-950 hover:bg-amber-400", form: { data: { turbo: true } } %>
+        <%= form_with url: edit_and_send_conversation_message_path(message.conversation, message), method: :patch, class: "flex flex-1 flex-wrap items-center gap-2", data: { turbo: false } do %>
+          <%= text_field_tag :body, message.body, class: "min-w-[8rem] flex-1 rounded-md border border-slate-600 bg-slate-900 px-2 py-1 text-xs text-white" %>
+          <%= submit_tag "Edit & send", class: "cursor-pointer rounded-md border border-amber-400/60 px-2 py-1 text-xs text-amber-100 hover:bg-amber-500/10" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

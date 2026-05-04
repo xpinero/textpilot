@@ -1,0 +1,48 @@
+<% content_for :title, "Templates · TextPilot" %>
+
+<div class="mx-auto max-w-5xl">
+  <div class="mb-6 flex items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold text-white">Response templates</h1>
+      <p class="text-sm text-slate-400">Keyword matches run before the AI fallback.</p>
+    </div>
+    <%= link_to "New template", new_response_template_path, class: "rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500" %>
+  </div>
+
+  <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/40">
+    <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+      <thead class="bg-slate-900/80 text-xs uppercase tracking-wide text-slate-500">
+        <tr>
+          <th class="px-4 py-3">Name</th>
+          <th class="px-4 py-3">Active</th>
+          <th class="px-4 py-3">Keywords</th>
+          <th class="px-4 py-3">AI enhanced</th>
+          <th class="px-4 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800 text-slate-200">
+        <% @templates.each do |template| %>
+          <tr class="hover:bg-slate-900/60">
+            <td class="px-4 py-3 font-medium text-white"><%= template.name %></td>
+            <td class="px-4 py-3"><%= template.active? ? "Yes" : "No" %></td>
+            <td class="px-4 py-3">
+              <div class="flex flex-wrap gap-1">
+                <% Array(template.trigger_keywords).each do |kw| %>
+                  <span class="rounded-full bg-slate-800 px-2 py-0.5 text-xs text-slate-300"><%= kw %></span>
+                <% end %>
+              </div>
+            </td>
+            <td class="px-4 py-3"><%= template.ai_enhanced? ? "Yes" : "No" %></td>
+            <td class="px-4 py-3 text-right">
+              <%= link_to "Edit", edit_response_template_path(template), class: "text-sky-400 hover:text-sky-300" %>
+              <%= button_to "Delete", response_template_path(template), method: :delete, data: { turbo_confirm: "Delete this template?" }, class: "ml-2 inline text-rose-400 hover:text-rose-300" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if @templates.empty? %>
+      <p class="px-4 py-8 text-center text-slate-500">No active templates. Create one to match common phrases.</p>
+    <% end %>
+  </div>
+</div>

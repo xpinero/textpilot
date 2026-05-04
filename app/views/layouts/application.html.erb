@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html class="h-full bg-slate-950">
+  <head>
+    <title><%= content_for?(:title) ? yield(:title) : "TextPilot" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="h-full text-slate-100 antialiased">
+    <% if user_signed_in? %>
+      <div class="flex min-h-full">
+        <aside class="hidden w-56 shrink-0 flex-col border-r border-slate-800 bg-slate-900/80 md:flex">
+          <div class="border-b border-slate-800 px-4 py-5">
+            <div class="text-lg font-semibold tracking-tight text-white">TextPilot</div>
+            <p class="mt-1 text-xs text-slate-400">SMS + AI inbox</p>
+          </div>
+          <nav class="flex flex-1 flex-col gap-1 px-2 py-4 text-sm">
+            <%= link_to "Inbox", root_path, class: nav_class(root_path) %>
+            <%= link_to "Contacts", contacts_path, class: nav_class(contacts_path) %>
+            <%= link_to "Templates", response_templates_path, class: nav_class(response_templates_path) %>
+            <%= link_to "AI settings", ai_settings_path, class: nav_class(ai_settings_path) %>
+            <%= link_to "Jobs", "/jobs", class: nav_class("/jobs"), target: "_blank", rel: "noopener" %>
+          </nav>
+          <div class="border-t border-slate-800 px-4 py-4 text-xs text-slate-500">
+            <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "text-sky-400 hover:text-sky-300" %>
+          </div>
+        </aside>
+
+        <div class="flex min-w-0 flex-1 flex-col">
+          <header class="flex items-center justify-between border-b border-slate-800 bg-slate-900/60 px-4 py-3 md:hidden">
+            <span class="font-semibold text-white">TextPilot</span>
+            <%= link_to "Menu", conversations_path, class: "text-sm text-sky-400" %>
+          </header>
+          <% if notice.present? %>
+            <div class="border-b border-emerald-900/50 bg-emerald-950/40 px-4 py-2 text-sm text-emerald-200"><%= notice %></div>
+          <% end %>
+          <% if alert.present? %>
+            <div class="border-b border-rose-900/50 bg-rose-950/40 px-4 py-2 text-sm text-rose-200"><%= alert %></div>
+          <% end %>
+          <main class="flex-1 overflow-auto p-4 md:p-8">
+            <%= yield %>
+          </main>
+        </div>
+      </div>
+    <% else %>
+      <main class="flex min-h-full flex-col items-center justify-center bg-slate-950 p-6">
+        <% if notice.present? %><p class="mb-4 text-emerald-400"><%= notice %></p><% end %>
+        <% if alert.present? %><p class="mb-4 text-rose-400"><%= alert %></p><% end %>
+        <%= yield %>
+      </main>
+    <% end %>
+  </body>
+</html>

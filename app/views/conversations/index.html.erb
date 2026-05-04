@@ -1,0 +1,34 @@
+<% content_for :title, "Inbox · TextPilot" %>
+
+<%= turbo_stream_from "inbox" %>
+
+<div class="mx-auto max-w-6xl">
+  <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold text-white">Inbox</h1>
+      <p class="text-sm text-slate-400">Live updates via Action Cable + Solid Cable.</p>
+    </div>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+    <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/40">
+      <div class="border-b border-slate-800 px-4 py-3 text-sm font-medium text-slate-300">Conversations</div>
+      <div id="conversation_list" class="max-h-[70vh] divide-y divide-slate-800/80 overflow-y-auto">
+        <% @conversations.each do |conversation| %>
+          <%= render "conversations/conversation_item", conversation: conversation %>
+        <% end %>
+        <% if @conversations.empty? %>
+          <p class="px-4 py-8 text-center text-sm text-slate-500">No conversations yet. Send an SMS to your Twilio number to open a thread.</p>
+        <% end %>
+      </div>
+      <div class="border-t border-slate-800 px-3 py-2">
+        <%= paginate @conversations %>
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-dashed border-slate-800 bg-slate-900/20 p-8 text-sm text-slate-400">
+      <p class="font-medium text-slate-200">Tip</p>
+      <p class="mt-2">Select a conversation on the left to read the full thread, approve AI drafts, and reply. Configure your Twilio webhook to <code class="rounded bg-slate-800 px-1 py-0.5 text-slate-200">POST /webhooks/twilio/inbound_sms</code>.</p>
+    </div>
+  </div>
+</div>
