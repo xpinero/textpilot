@@ -16,7 +16,7 @@ gem "jbuilder"
 gem "devise", "~> 5.0"
 
 # SMS
-gem "twilio-ruby", "~> 7.0"
+gem "twilio-ruby", "~> 7.10"
 
 # HTTP client for AI API
 gem "faraday", "~> 2.0"
