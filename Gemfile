@@ -19,7 +19,7 @@ gem "devise", "~> 5.0"
 gem "twilio-ruby", "~> 7.0"
 
 # HTTP client for AI API
-gem "faraday", "~> 2.0"
+gem "faraday", "~> 2.14"
 gem "faraday-retry"
 
 # Background jobs & caching (Rails 8.1 builtins)
